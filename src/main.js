@@ -1,4 +1,36 @@
-import * as THREE from 'https://unpkg.com/three@0.180.0/build/three.module.js'; import './style.css'; import './updates.css'; import './audit-updates.js';
-const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100), renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.querySelector('#scene').appendChild(renderer.domElement);camera.position.z=10;
-const group=new THREE.Group();scene.add(group);const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,2),new THREE.MeshBasicMaterial({color:0x7be0bf,wireframe:true,transparent:true,opacity:.5}));group.add(core);const points=[];for(let i=0;i<130;i++){const r=2.3+Math.random()*4.2,a=Math.random()*Math.PI*2,z=(Math.random()-.5)*6;points.push(Math.cos(a)*r,Math.sin(a)*r,z)}const pGeo=new THREE.BufferGeometry();pGeo.setAttribute('position',new THREE.Float32BufferAttribute(points,3));group.add(new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x9de3d0,size:.026,transparent:true,opacity:.75})));const lines=new THREE.BufferGeometry();const line=[];for(let i=0;i<24;i++){let a=Math.random()*6.28,r=2+Math.random()*3;line.push(0,0,0,Math.cos(a)*r,Math.sin(a)*r,(Math.random()-.5)*4)}lines.setAttribute('position',new THREE.Float32BufferAttribute(line,3));group.add(new THREE.LineSegments(lines,new THREE.LineBasicMaterial({color:0x4f9c8b,transparent:true,opacity:.26})));let mx=0,my=0;addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});function animate(t){group.rotation.y=t*.0001+mx*.32;group.rotation.x=my*.18;core.rotation.x=t*.00025;core.rotation.y=t*.00018;renderer.render(scene,camera);requestAnimationFrame(animate)}animate(0);
-document.querySelector('.menu').onclick=()=>document.querySelector('header').classList.toggle('nav-open');document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>document.querySelector('header').classList.remove('nav-open'));const modal=document.querySelector('#fraud-modal');document.querySelector('.open-modal').onclick=()=>modal.showModal();document.querySelector('.close').onclick=()=>modal.close();
+import * as THREE from 'three';
+import './style.css';
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setSize(innerWidth, innerHeight);
+document.querySelector('#scene').appendChild(renderer.domElement);
+camera.position.z = 10;
+const system = new THREE.Group();
+scene.add(system);
+const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.12, 2), new THREE.MeshBasicMaterial({ color: 0x7be0bf, wireframe: true, transparent: true, opacity: 0.48 }));
+system.add(core);
+const positions = [];
+for (let index = 0; index < 120; index += 1) { const radius = 2.2 + Math.random() * 4; const angle = Math.random() * Math.PI * 2; positions.push(Math.cos(angle) * radius, Math.sin(angle) * radius, (Math.random() - 0.5) * 6); }
+const pointGeometry = new THREE.BufferGeometry(); pointGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+system.add(new THREE.Points(pointGeometry, new THREE.PointsMaterial({ color: 0xa4e5c8, size: 0.027, transparent: true, opacity: 0.7 })));
+const spokes = [];
+for (let index = 0; index < 22; index += 1) { const angle = Math.random() * Math.PI * 2; const radius = 2 + Math.random() * 3; spokes.push(0, 0, 0, Math.cos(angle) * radius, Math.sin(angle) * radius, (Math.random() - 0.5) * 4); }
+const lineGeometry = new THREE.BufferGeometry(); lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(spokes, 3));
+system.add(new THREE.LineSegments(lineGeometry, new THREE.LineBasicMaterial({ color: 0x4f9c8b, transparent: true, opacity: 0.24 })));
+let pointerX = 0, pointerY = 0;
+addEventListener('pointermove', event => { pointerX = event.clientX / innerWidth - 0.5; pointerY = event.clientY / innerHeight - 0.5; });
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+function render(time = 0) { if (!reducedMotion) { system.rotation.y = time * 0.0001 + pointerX * 0.28; system.rotation.x = pointerY * 0.16; core.rotation.x = time * 0.00022; } renderer.render(scene, camera); requestAnimationFrame(render); }
+render();
+const menu = document.querySelector('.menu'), header = document.querySelector('header');
+menu.addEventListener('click', () => { const isOpen = header.classList.toggle('nav-open'); menu.setAttribute('aria-expanded', String(isOpen)); });
+document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => { header.classList.remove('nav-open'); menu.setAttribute('aria-expanded', 'false'); }));
+const modal = document.querySelector('#project-modal');
+const fraud = { index: 'PROJECT 01 / ML & FINANCIAL SECURITY', title: 'FRAUD DETECTION &<br><em>RISK ANALYSIS.</em>', body: '<p class="modal-lead">A fraud-risk workflow using the IEEE-CIS Fraud Detection Dataset, covering 590K+ transactions. The work addresses class imbalance and supports investigation with explainable modelling rather than unsupported real-time claims.</p><div class="modal-grid"><div><b>APPROACH</b><p>Feature engineering, RobustScaler, SMOTE, model comparison, and risk-tier analysis.</p><b>IMPLEMENTATION</b><p>LightGBM, XGBoost, Isolation Forest, ROC-AUC, PR-AUC, fraud recall, F1, and SHAP explainability are included in the project scope.</p><b>KEY LEARNING</b><p>Fraud evaluation needs more than accuracy: imbalanced data requires careful recall- and precision-aware analysis.</p></div><img src="/assets/fraud-models.png" alt="Fraud detection model comparison"></div>' };
+document.querySelectorAll('.project-open').forEach(button => button.addEventListener('click', () => { document.querySelector('#modal-index').textContent = fraud.index; document.querySelector('#modal-title').innerHTML = fraud.title; document.querySelector('#modal-content').innerHTML = fraud.body; modal.showModal(); modal.querySelector('.close').focus(); }));
+modal.querySelector('.close').addEventListener('click', () => modal.close());
+modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
