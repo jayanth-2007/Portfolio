@@ -73,40 +73,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right column: Photograph and Floating Badges */}
-        <div className="hero-visual">
-          <div className="image-frame-container">
-            {/* Ambient Background Glow */}
-            <div className="ambient-glow"></div>
-            
-            {/* The actual cropped portrait image */}
-            <div className="image-wrapper">
-              <img 
-                src="/profile.jpg" 
-                alt="M. Jayanth Chowdary" 
-                className="hero-image"
-              />
-              <div className="dark-overlay"></div>
-            </div>
 
-            {/* Floating Technical Badges */}
-            <div className="float-badge fb-1">
-              <span className="fb-text">Python</span>
-            </div>
-            <div className="float-badge fb-2">
-              <span className="fb-text">AI/ML</span>
-            </div>
-            <div className="float-badge fb-3">
-              <span className="fb-text">Flask</span>
-            </div>
-            <div className="float-badge fb-4">
-              <span className="fb-text">React</span>
-            </div>
-            <div className="float-badge fb-5">
-              <span className="fb-text">SQL</span>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

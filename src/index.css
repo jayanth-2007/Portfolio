@@ -9,3 +9,61 @@
 .core-label{color:#f2ebd8;font-size:11px;font-weight:500;letter-spacing:.2em;text-shadow:0 1px 7px #07100d,0 0 13px rgba(7,16,13,.8)}
 .hero-copy{z-index:3}.hero-art{z-index:1}.hero-actions .button{font-weight:500;border-color:#e8ebde3d}.hero-actions .button:not(.primary){color:#f2ebd8;background:rgba(17,21,18,.42)}.hero-actions .button:hover{border-color:#9edee0;box-shadow:0 8px 18px rgba(0,0,0,.14)}.hero-actions .button:focus-visible{outline-color:#f2ebd8}
 @media(max-width:760px){.hero{padding-bottom:54px}.hero-copy{max-width:100%}.hero h1{font-size:clamp(3rem,15vw,4.5rem);line-height:.92}.lede{max-width:32rem;font-size:16px}.hero-kicker{line-height:1.6}.hero-art{opacity:.78}.core-label{font-size:10px}}
+
+/* Center the hero around its existing animated data visualization. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 110px 24px 80px;
+  text-align: center;
+}
+.hero-copy { order: 1; width: min(100%, 780px); }
+.hero-art {
+  order: 0;
+  width: clamp(220px, 29vw, 380px);
+  height: clamp(180px, 20vw, 260px);
+  margin: 0;
+}
+.hero-art .orbit { width: 75%; height: auto; aspect-ratio: 1; }
+.hero-art .orbit.two { width: 53%; }
+.hero-copy .lede { margin: 24px auto; }
+.hero-actions { justify-content: center; }
+.hero-foot { left: 24px; text-align: left; }
+@media (max-width: 760px) {
+  .hero { padding: 100px 20px 54px; gap: 8px; }
+  .hero-art { width: min(65vw, 280px); height: clamp(145px, 42vw, 200px); }
+  .hero-copy .lede { margin: 20px auto; }
+  .hero-actions { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .data-core { display: block; }
+}
+
+@media (min-width: 761px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: clamp(12px, 2vw, 32px);
+    padding: 100px 24px 70px;
+  }
+  .hero-copy { order: 0; width: 100%; }
+  .hero-art {
+    order: 1;
+    width: 100%;
+    height: clamp(260px, 38vw, 440px);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .hero h1 { font-size: clamp(2.7rem, 6vw, 4.5rem); }
+  .hero-art { height: 300px; }
+}
+
+@media (max-width: 760px) {
+  .hero-art { width: min(58vw, 240px); height: clamp(120px, 32vw, 170px); }
+}
